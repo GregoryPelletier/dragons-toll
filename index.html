@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<title>Dragon's Toll</title>
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dragon's Toll">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden;
+    touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #game-canvas { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; background: #000; }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #e8d9b0; font-family: Georgia, serif; background: #000; }
+  #loading img { width: 140px; height: 140px; border-radius: 28px; margin-bottom: 18px; }
+  #bar-back { width: 60vw; max-width: 360px; height: 10px; border: 1px solid #8a6d3b; border-radius: 6px; overflow: hidden; }
+  #bar-fill { width: 0%; height: 100%; background: #c9a44c; }
+  #loading-text { margin-top: 12px; font-size: 15px; opacity: 0.85; text-align: center; padding: 0 20px; }
+  #turn-phone { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+    background: #000; color: #e8d9b0; font-family: Georgia, serif; font-size: 20px; text-align: center; z-index: 10; }
+  #turn-phone .phone-shape { width: 46px; height: 80px; border: 4px solid #e8d9b0; border-radius: 9px; margin-bottom: 20px;
+    animation: turn-sideways 2s ease-in-out infinite; }
+  @keyframes turn-sideways { 0%, 25% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+  @media (orientation: portrait) and (max-width: 900px) { #turn-phone { display: flex; } }
+  #add-tip { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); display: none; max-width: 86vw;
+    background: rgba(20,16,10,0.92); color: #f2e6c4; border: 1px solid #8a6d3b; border-radius: 12px;
+    padding: 10px 14px; font-family: -apple-system, Helvetica, sans-serif; font-size: 14px; z-index: 20; text-align: center; }
+  #add-tip button { margin-left: 10px; background: none; border: 1px solid #c9a44c; color: #f2e6c4; border-radius: 8px; padding: 2px 10px; }
+</style>
+</head>
+<body>
+<canvas id="game-canvas" tabindex="-1"></canvas>
+<div id="loading">
+  <img src="icon-512.png" alt="">
+  <div id="bar-back"><div id="bar-fill"></div></div>
+  <div id="loading-text">Loading Dragon's Toll...</div>
+</div>
+<div id="turn-phone"><div class="phone-shape"></div>Turn your phone sideways to play</div>
+<div id="add-tip">To keep the game on your iPhone: tap Share, then <b>Add to Home Screen</b>.<button id="tip-close">OK</button></div>
+<script>
+  // Shows how to add the game to the home screen, only in Safari on an iPhone or iPad that has not added it yet.
+  var isApple = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var fromHomeScreen = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+  if (isApple && !fromHomeScreen) {
+    document.getElementById("add-tip").style.display = "block";
+    setTimeout(function () {
+      document.getElementById("add-tip").style.display = "none";
+    }, 12000);
+    document.getElementById("tip-close").onclick = function () {
+      document.getElementById("add-tip").style.display = "none";
+    };
+  }
+
+  var buildUrl = "Build";
+  var gameConfig = {
+    arguments: [],
+    dataUrl: buildUrl + "/PhoneWeb.data.unityweb",
+    frameworkUrl: buildUrl + "/PhoneWeb.framework.js.unityweb",
+    codeUrl: buildUrl + "/PhoneWeb.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Team Workshop",
+    productName: "Dragons Toll",
+    productVersion: "1.0",
+    autoSyncPersistentDataPath: true,
+    showBanner: function (bannerText, bannerType) {
+      if (bannerType === "error") {
+        document.getElementById("loading-text").textContent = bannerText;
+      }
+    }
+  };
+  // phones have very sharp screens: drawing at full sharpness is slow, so cap it a little
+  gameConfig.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+  var gameCanvas = document.getElementById("game-canvas");
+  var loaderScript = document.createElement("script");
+  loaderScript.src = buildUrl + "/PhoneWeb.loader.js";
+  loaderScript.onload = function () {
+    createUnityInstance(gameCanvas, gameConfig, function (loadShare) {
+      document.getElementById("bar-fill").style.width = (100 * loadShare) + "%";
+    }).then(function () {
+      document.getElementById("loading").style.display = "none";
+    }).catch(function (errorText) {
+      document.getElementById("loading-text").textContent = "The game could not start: " + errorText;
+    });
+  };
+  document.body.appendChild(loaderScript);
+</script>
+</body>
+</html>
