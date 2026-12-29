@@ -9,9 +9,9 @@ The mage fights through the woods past a skeleton, a fire imp and a stone golem,
 
 On an iPhone: open the link in Safari, tap Share, then **Add to Home Screen**. The game gets its own icon and opens full screen. Hold the phone sideways to play.
 
-## Download
+## Download (version 1.2, December 29, 2026)
 
-- **Windows:** [DragonsToll-Windows.zip](https://gregorypelletier.github.io/dragons-toll/downloads/DragonsToll-Windows.zip). Extract it and run `Dragons Toll.exe`.
-- **Android:** [DragonsToll-Android.apk](https://gregorypelletier.github.io/dragons-toll/downloads/DragonsToll-Android.apk). Open it on the phone and allow installing.
+- **Windows:** [DragonsToll-1.2-Windows.zip](https://gregorypelletier.github.io/dragons-toll/downloads/DragonsToll-1.2-Windows.zip). Extract it and run `Dragons Toll.exe`.
+- **Android:** [DragonsToll-1.2-Android.apk](https://gregorypelletier.github.io/dragons-toll/downloads/DragonsToll-1.2-Android.apk). Open it on the phone and allow installing.
 
-More about the game: **https://www.gspnet.org/dragons-toll.html**
+Every earlier version (0.1 First Playable, 0.5 Alpha, 0.9 Beta, 1.0 Final, 1.1 Touch) is in the `downloads` and `versions` folders, and listed at **https://www.gspnet.org/dragons-toll.html#versions**
