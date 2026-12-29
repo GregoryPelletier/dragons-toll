@@ -47,7 +47,8 @@
   // Shows how to add the game to the home screen, only in Safari on an iPhone or iPad that has not added it yet.
   var isApple = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   var fromHomeScreen = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
-  if (isApple && !fromHomeScreen) {
+  var insidePage = window.self !== window.top;
+  if (isApple && !fromHomeScreen && !insidePage) {
     document.getElementById("add-tip").style.display = "block";
     setTimeout(function () {
       document.getElementById("add-tip").style.display = "none";
@@ -60,9 +61,9 @@
   var buildUrl = "Build";
   var gameConfig = {
     arguments: [],
-    dataUrl: buildUrl + "/PhoneWeb.data.unityweb",
-    frameworkUrl: buildUrl + "/PhoneWeb.framework.js.unityweb",
-    codeUrl: buildUrl + "/PhoneWeb.wasm.unityweb",
+    dataUrl: buildUrl + "/Web.data.unityweb",
+    frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
+    codeUrl: buildUrl + "/Web.wasm.unityweb",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "Team Workshop",
     productName: "Dragons Toll",
@@ -79,7 +80,7 @@
 
   var gameCanvas = document.getElementById("game-canvas");
   var loaderScript = document.createElement("script");
-  loaderScript.src = buildUrl + "/PhoneWeb.loader.js";
+  loaderScript.src = buildUrl + "/Web.loader.js";
   loaderScript.onload = function () {
     createUnityInstance(gameCanvas, gameConfig, function (loadShare) {
       document.getElementById("bar-fill").style.width = (100 * loadShare) + "%";
